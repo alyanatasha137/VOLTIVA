@@ -15,7 +15,7 @@ public class AboutActivity extends AppCompatActivity {
 
     // Change this to your actual GitHub repository link
     private final String websiteUrl =
-            "https://github.com/yourusername/voltiva";
+            "https://github.com/alyanatasha137/VOLTIVA";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
