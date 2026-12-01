@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#17252B"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- Page Title -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ABOUT ME"
+            android:textColor="#A8E5E8"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginBottom="18dp" />
+
+        <!-- Profile Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="20dp"
+            android:background="@drawable/bg_about_card"
+            android:layout_marginBottom="16dp">
+
+            <!-- Student Picture -->
+            <ImageView
+                android:id="@+id/imageStudent"
+                android:layout_width="180dp"
+                android:layout_height="180dp"
+                android:src="@drawable/alya_profile"
+                android:scaleType="centerCrop"
+                android:background="@drawable/bg_profile_circle"
+                android:contentDescription="Student profile picture" />
+
+            <TextView
+                android:id="@+id/textStudentName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="NUR ALYA NATASHA BT ADNAN"
+                android:textColor="#17252B"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:layout_marginTop="14dp" />
+
+            <TextView
+                android:id="@+id/textStudentId"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="2024648608"
+                android:textColor="#17252B"
+                android:textSize="18.5sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:layout_marginTop="6dp" />
+
+            <TextView
+                android:id="@+id/textCourse"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="ICT602 - Mobile Technology"
+                android:textColor="#17252B"
+                android:textSize="17sp"
+                android:gravity="center"
+                android:layout_marginTop="8dp" />
+
+        </LinearLayout>
+
+        <!-- About VOLTIVA -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:background="@drawable/bg_about_card"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="⚡ About VOLTIVA"
+                android:textColor="#17252B"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="VOLTIVA is an electricity bill calculator that helps users estimate their monthly electricity charges. Users can calculate their bills, apply a rebate, and save their bill records for future reference."
+                android:textColor="#17252B"
+                android:textSize="14sp"
+                android:lineSpacingExtra="4dp"
+                android:layout_marginTop="10dp" />
+
+        </LinearLayout>
+
+        <!-- Quick Tips -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:background="@drawable/bg_about_card"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="🌿 Quick Tips"
+                android:textColor="#17252B"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="• Switch off lights when not in use.\n\n• Unplug electrical appliances when they are not needed.\n\n• Use energy-efficient appliances.\n\n• Set air conditioning to a suitable temperature."
+                android:textColor="#17252B"
+                android:textSize="14sp"
+                android:lineSpacingExtra="3dp"
+                android:layout_marginTop="10dp" />
+
+        </LinearLayout>
+
+        <!-- Electricity Rates -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:background="@drawable/bg_about_card"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="🧾 Electricity Rates"
+                android:textColor="#17252B"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="First 200 kWh  -  RM 0.218 / kWh\nNext 100 kWh   -  RM 0.334 / kWh\nNext 300 kWh   -  RM 0.516 / kWh\nNext 300 kWh   -  RM 0.546 / kWh"
+                android:textColor="#17252B"
+                android:textSize="14sp"
+                android:lineSpacingExtra="6dp"
+                android:layout_marginTop="10dp" />
+
+        </LinearLayout>
+
+        <!-- How to Use -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:background="@drawable/bg_about_card"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="📖 How to Use VOLTIVA"
+                android:textColor="#17252B"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="1. Select the billing month.\n\n2. Enter electricity usage in kWh.\n\n3. Choose a rebate percentage from 0% to 5%.\n\n4. Tap Calculate &amp; Save to calculate and save the bill.\n\n5. Open Bill History to view saved bills.\n\n6. Select a bill to view its details, edit it, or delete it."
+                android:textColor="#17252B"
+                android:textSize="14sp"
+                android:lineSpacingExtra="3dp"
+                android:layout_marginTop="10dp" />
+
+        </LinearLayout>
+
+        <!-- Application Website -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:background="@drawable/bg_about_card"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="🌐 Application Website"
+                android:textColor="#17252B"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/textWebsite"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Visit VOLTIVA on GitHub"
+                android:textColor="#9E4059"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:clickable="true"
+                android:focusable="true"
+                android:layout_marginTop="10dp" />
+
+        </LinearLayout>
+
+        <!-- Copyright -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="© 2026 VOLTIVA. All rights reserved."
+            android:textColor="#A8E5E8"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Back Button -->
+        <Button
+            android:id="@+id/buttonBackAbout"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="Back"
+            android:textColor="#17252B"
+            android:textStyle="bold"
+            android:backgroundTint="#A8E5E8"
+            android:layout_marginBottom="20dp" />
+
+    </LinearLayout>
+
+</ScrollView>

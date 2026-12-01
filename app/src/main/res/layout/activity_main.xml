@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#EAF4F3"
+    android:fillViewport="true"
+    android:clipToPadding="false">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="18dp">
+
+        <!-- VOLTIVA HEADER -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#17252B"
+            android:padding="20dp"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="⚡ VOLTIVA"
+                android:textColor="#A8E5E8"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.08" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="ELECTRICITY BILL CALCULATOR"
+                android:textColor="#EAF4F3"
+                android:textSize="12sp"
+                android:letterSpacing="0.08"
+                android:layout_marginTop="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Calculate your monthly electricity bill"
+                android:textColor="#EAF4F3"
+                android:textSize="14sp"
+                android:layout_marginTop="16dp" />
+
+        </LinearLayout>
+
+        <!-- BILL DETAILS TITLE -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🧾 Bill Details"
+            android:textColor="#17252B"
+            android:textSize="25sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="14dp" />
+
+        <!-- MONTH MINI CARD -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_mini_card"
+            android:padding="16dp"
+            android:layout_marginBottom="12dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="📅 Select Month"
+                android:textColor="#7FADB1"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <Spinner
+                android:id="@+id/spinnerMonth"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="6dp"
+                android:backgroundTint="#7FADB1"
+                android:padding="8dp" />
+
+        </LinearLayout>
+
+        <!-- ELECTRICITY USAGE MINI CARD -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_mini_card"
+            android:padding="16dp"
+            android:layout_marginBottom="12dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="⚡ Electricity Usage (kWh)"
+                android:textColor="#7FADB1"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/editUnits"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="6dp"
+                android:backgroundTint="#7FADB1"
+                android:hint="Enter units (1 - 1000)"
+                android:inputType="number"
+                android:digits="0123456789"
+                android:maxLength="4"
+                android:padding="12dp"
+                android:textColor="#17252B"
+                android:textColorHint="#7FADB1" />
+
+        </LinearLayout>
+
+        <!-- REBATE MINI CARD -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_mini_card"
+            android:padding="16dp"
+            android:layout_marginBottom="20dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="％ Rebate Percentage"
+                android:textColor="#7FADB1"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/textRebate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="0%"
+                android:textColor="#F06A86"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:layout_marginTop="8dp" />
+
+            <SeekBar
+                android:id="@+id/seekBarRebate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="5"
+                android:progress="0"
+                android:progressTint="#F06A86"
+                android:thumbTint="#F06A86"
+                android:layout_marginBottom="4dp" />
+
+        </LinearLayout>
+
+
+        <!-- BILL RESULT CARD -->
+        <LinearLayout
+            android:id="@+id/layoutBillResult"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:padding="16dp"
+            android:layout_marginBottom="18dp">
+
+            <!-- RESULT TITLE -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="📊 Bill Result"
+                android:textColor="#17252B"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
+
+            <!-- MONTH AND UNITS -->
+            <TextView
+                android:id="@+id/textResultMonthUsage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="January · 0 kWh"
+                android:textColor="#7FADB1"
+                android:textSize="14sp"
+                android:layout_marginBottom="16dp" />
+
+            <!-- TOTAL CHARGES -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Total Charges"
+                android:textColor="#26383E"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/textTotalCharges"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="RM 0.00"
+                android:textColor="#17252B"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="12dp" />
+
+            <!-- REBATE AMOUNT -->
+            <TextView
+                android:id="@+id/textRebateAmount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Rebate (0%) : RM 0.00"
+                android:textColor="#F06A86"
+                android:textSize="14sp"
+                android:layout_marginBottom="16dp" />
+
+            <!-- FINAL COST -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="#17252B"
+                android:padding="16dp"
+                android:layout_marginBottom="18dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="FINAL COST"
+                    android:textColor="#A8E5E8"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/textFinalCost"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="RM 0.00"
+                    android:textColor="#EAF4F3"
+                    android:textSize="28sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="6dp" />
+
+            </LinearLayout>
+
+            <!-- CHARGES BREAKDOWN -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Charges Breakdown"
+                android:textColor="#17252B"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="10dp" />
+
+            <TextView
+                android:id="@+id/textBlock1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Block 1: 0 kWh × RM0.218 = RM0.00"
+                android:textColor="#26383E"
+                android:textSize="13sp"
+                android:layout_marginBottom="6dp" />
+
+            <TextView
+                android:id="@+id/textBlock2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Block 2: 0 kWh × RM0.334 = RM0.00"
+                android:textColor="#26383E"
+                android:textSize="13sp"
+                android:layout_marginBottom="6dp" />
+
+            <TextView
+                android:id="@+id/textBlock3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Block 3: 0 kWh × RM0.516 = RM0.00"
+                android:textColor="#26383E"
+                android:textSize="13sp"
+                android:layout_marginBottom="6dp" />
+
+            <TextView
+                android:id="@+id/textBlock4"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Block 4: 0 kWh × RM0.546 = RM0.00"
+                android:textColor="#26383E"
+                android:textSize="13sp" />
+
+        </LinearLayout>
+
+        <!-- CALCULATE & SAVE BUTTON -->
+        <Button
+            android:id="@+id/buttonCalculate"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="⚡ CALCULATE &amp; SAVE"
+            android:textColor="#17252B"
+            android:textStyle="bold"
+            android:backgroundTint="#A8E5E8"
+            android:layout_marginBottom="10dp" />
+
+        <!-- RESET BUTTON -->
+        <Button
+            android:id="@+id/buttonReset"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="↻ RESET"
+            android:textColor="#17252B"
+            android:textStyle="bold"
+            android:backgroundTint="#A8E5E8"
+            android:layout_marginBottom="10dp" />
+
+        <!-- HISTORY BUTTON -->
+        <Button
+            android:id="@+id/buttonHistory"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="▤ VIEW BILL HISTORY"
+            android:textColor="#17252B"
+            android:textStyle="bold"
+            android:backgroundTint="#A8E5E8"
+            android:layout_marginBottom="20dp" />
+
+        <!-- ABOUT BUTTON -->
+        <Button
+            android:id="@+id/buttonAbout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ABOUT ME"
+            android:textColor="#17252B"
+            android:textStyle="bold"
+            android:backgroundTint="#A8E5E8" />
+
+    </LinearLayout>
+
+</ScrollView>
+
