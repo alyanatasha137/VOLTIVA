@@ -1,10 +1,21 @@
 package com.example.voltiva;
 
 import android.database.Cursor;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
+import android.media.AudioManager;
+import android.media.ToneGenerator;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.util.TypedValue;
+import android.view.Gravity;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.SeekBar;
 import android.widget.Spinner;
 import android.widget.TextView;
@@ -27,6 +38,8 @@ public class EditBillActivity extends AppCompatActivity {
     private int billId;
     private int rebatePercentage = 0;
 
+    private ToneGenerator toneGenerator;
+
     private final String[] months = {
             "January", "February", "March",
             "April", "May", "June",
@@ -40,6 +53,11 @@ public class EditBillActivity extends AppCompatActivity {
         setContentView(R.layout.activity_edit_bill);
 
         databaseHelper = new BillDatabaseHelper(this);
+
+        toneGenerator = new ToneGenerator(
+                AudioManager.STREAM_NOTIFICATION,
+                100
+        );
 
         // Get bill ID from Details page
         billId = getIntent().getIntExtra("bill_id", -1);
@@ -106,16 +124,81 @@ public class EditBillActivity extends AppCompatActivity {
         );
     }
 
+    // Show custom Toast with VOLTIVA logo and sound
+    private void showAppMessage(String message, boolean success) {
+
+        LinearLayout layout = new LinearLayout(this);
+        layout.setOrientation(LinearLayout.HORIZONTAL);
+        layout.setGravity(Gravity.CENTER_VERTICAL);
+
+        // More spacious toast
+        layout.setPadding(20, 16, 24, 16);
+        layout.setMinimumHeight(64);
+
+        // Brighter background
+        GradientDrawable background = new GradientDrawable();
+        background.setColor(Color.parseColor("#294A54"));
+        background.setCornerRadius(24);
+        background.setStroke(1, Color.parseColor("#65D6E8"));
+
+        layout.setBackground(background);
+
+        // VOLTIVA logo
+        ImageView logo = new ImageView(this);
+        logo.setImageResource(R.drawable.ic_voltiva_logo);
+
+        LinearLayout.LayoutParams logoParams =
+                new LinearLayout.LayoutParams(32, 32);
+
+        logoParams.setMargins(0, 0, 12, 0);
+        layout.addView(logo, logoParams);
+
+        // Toast message
+        TextView text = new TextView(this);
+        text.setText(message);
+        text.setTextColor(Color.WHITE);
+        text.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
+        text.setTypeface(null, Typeface.BOLD);
+        text.setGravity(Gravity.CENTER_VERTICAL);
+
+        layout.addView(text);
+
+        // Sound
+        if (toneGenerator != null) {
+            toneGenerator.startTone(
+                    success
+                            ? ToneGenerator.TONE_PROP_ACK
+                            : ToneGenerator.TONE_PROP_NACK,
+                    150
+            );
+        }
+
+        // Display toast
+        Toast toast = new Toast(getApplicationContext());
+        toast.setDuration(Toast.LENGTH_LONG);
+        toast.setView(layout);
+        toast.setGravity(
+                Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL,
+                0,
+                120
+        );
+        toast.show();
+    }
+
     private void loadBillForEditing() {
 
         if (billId == -1) {
-            Toast.makeText(
-                    this,
-                    "Bill record not found.",
-                    Toast.LENGTH_SHORT
-            ).show();
 
-            finish();
+            showAppMessage(
+                    "Bill record not found.",
+                    false
+            );
+
+            new Handler(Looper.getMainLooper()).postDelayed(
+                    this::finish,
+                    1500
+            );
+
             return;
         }
 
@@ -156,13 +239,15 @@ public class EditBillActivity extends AppCompatActivity {
 
             } else {
 
-                Toast.makeText(
-                        this,
+                showAppMessage(
                         "Bill record not found.",
-                        Toast.LENGTH_SHORT
-                ).show();
+                        false
+                );
 
-                finish();
+                new Handler(Looper.getMainLooper()).postDelayed(
+                        this::finish,
+                        1500
+                );
             }
 
             cursor.close();
@@ -217,16 +302,18 @@ public class EditBillActivity extends AppCompatActivity {
         // Calculate updated charges
         double totalCharges = calculateTotalCharges(units);
 
-        double rebateAmount =
-                totalCharges * rebatePercentage / 100.0;
-
-        double finalCost =
-                totalCharges - rebateAmount;
-
-        // Round to 2 decimal places
+        // Round total charges to 2 decimal places
         totalCharges =
                 Math.round(totalCharges * 100.0) / 100.0;
 
+        double rebateAmount =
+                totalCharges * rebatePercentage / 100.0;
+
+        // Calculate final cost
+        double finalCost =
+                totalCharges - rebateAmount;
+
+        // Round final cost to 2 decimal places
         finalCost =
                 Math.round(finalCost * 100.0) / 100.0;
 
@@ -242,22 +329,23 @@ public class EditBillActivity extends AppCompatActivity {
 
         if (updated) {
 
-            Toast.makeText(
-                    this,
+            showAppMessage(
                     "Bill updated successfully!",
-                    Toast.LENGTH_SHORT
-            ).show();
+                    true
+            );
 
-            finish();
+            // Give the Toast time to appear
+            new Handler(Looper.getMainLooper()).postDelayed(
+                    this::finish,
+                    1500
+            );
 
         } else {
 
-            Toast.makeText(
-                    this,
-                    "Unable to update bill. " +
-                            "This month may already have a bill.",
-                    Toast.LENGTH_LONG
-            ).show();
+            showAppMessage(
+                    "Unable to update bill. This month may already have a bill.",
+                    false
+            );
         }
     }
 
@@ -291,7 +379,7 @@ public class EditBillActivity extends AppCompatActivity {
             total += thirdBlock * 0.516;
         }
 
-        // Next 300 kWh
+        // Remaining kWh
         if (units > 600) {
 
             int fourthBlock = units - 600;
@@ -300,4 +388,16 @@ public class EditBillActivity extends AppCompatActivity {
 
         return total;
     }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+
+        if (toneGenerator != null) {
+            toneGenerator.release();
+            toneGenerator = null;
+        }
+    }
 }
+
+

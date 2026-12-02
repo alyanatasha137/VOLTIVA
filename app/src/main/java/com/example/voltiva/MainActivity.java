@@ -1,19 +1,30 @@
 package com.example.voltiva;
 
 import android.content.Intent;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
 import android.media.AudioManager;
 import android.media.ToneGenerator;
 import android.os.Bundle;
+import android.util.TypedValue;
+import android.view.Gravity;
+import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.SeekBar;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.Locale;
 
 public class MainActivity extends AppCompatActivity {
@@ -174,16 +185,111 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
+    // Show custom notification with VOLTIVA logo and sound
+    private void showAppMessage(String message, boolean success) {
+
+        // Play notification sound
+        if (toneGenerator != null) {
+            toneGenerator.startTone(
+                    success
+                            ? ToneGenerator.TONE_PROP_ACK
+                            : ToneGenerator.TONE_PROP_NACK,
+                    180
+            );
+        }
+
+        // Create custom Toast layout
+        LinearLayout toastLayout = new LinearLayout(this);
+        toastLayout.setOrientation(LinearLayout.HORIZONTAL);
+        toastLayout.setGravity(Gravity.CENTER_VERTICAL);
+        toastLayout.setPadding(20, 16, 24, 16);
+
+        // Brighter VOLTIVA-style background
+        GradientDrawable background = new GradientDrawable();
+        background.setColor(Color.parseColor("#294A54"));
+        background.setCornerRadius(24);
+        background.setStroke(1, Color.parseColor("#65D6E8"));
+        toastLayout.setBackground(background);
+
+        // Add VOLTIVA logo
+        ImageView logo = new ImageView(this);
+        logo.setImageResource(R.drawable.ic_voltiva_logo);
+        logo.setScaleType(ImageView.ScaleType.FIT_CENTER);
+
+        LinearLayout.LayoutParams logoParams =
+                new LinearLayout.LayoutParams(32, 32);
+
+        logoParams.setMargins(0, 0, 12, 0);
+
+        toastLayout.addView(logo, logoParams);
+
+        // Add notification message
+        TextView messageText = new TextView(this);
+        messageText.setText(message);
+        messageText.setTextColor(Color.WHITE);
+        messageText.setTextSize(
+                TypedValue.COMPLEX_UNIT_SP,
+                16
+        );
+        messageText.setTypeface(null, Typeface.BOLD);
+        messageText.setGravity(Gravity.CENTER_VERTICAL);
+        messageText.setMaxLines(3);
+
+        toastLayout.addView(
+                messageText,
+                new LinearLayout.LayoutParams(
+                        0,
+                        LinearLayout.LayoutParams.WRAP_CONTENT,
+                        1
+                )
+        );
+
+        // Display custom Toast at the bottom
+        Toast toast = new Toast(getApplicationContext());
+        toast.setDuration(Toast.LENGTH_LONG);
+        toast.setView(toastLayout);
+
+        toast.setGravity(
+                Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL,
+                0,
+                120
+        );
+
+        toast.show();
+    }
+
+    // Show error popup in the centre of the screen
+    private void showErrorDialog(String message) {
+
+        // Play short error sound
+        if (toneGenerator != null) {
+            toneGenerator.startTone(
+                    ToneGenerator.TONE_PROP_NACK,
+                    180
+            );
+        }
+
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setTitle("Input Required")
+                .setMessage(message)
+                .setIcon(R.drawable.ic_voltiva_logo)
+                .setPositiveButton(
+                        "OK",
+                        (d, which) -> d.dismiss()
+                )
+                .create();
+
+        dialog.show();
+    }
+
     private void calculateAndSaveBill() {
 
         // Validate month selection
         if (spinnerMonth.getSelectedItemPosition() == 0) {
 
-            Toast.makeText(
-                    this,
-                    "Please select a month.",
-                    Toast.LENGTH_SHORT
-            ).show();
+            showErrorDialog(
+                    "Please select a billing month first."
+            );
 
             return;
         }
@@ -196,7 +302,11 @@ public class MainActivity extends AppCompatActivity {
         if (unitsText.isEmpty()) {
 
             editUnits.setError(
-                    "Please enter electricity usage"
+                    "Please enter your electricity usage"
+            );
+
+            showErrorDialog(
+                    "Please enter your electricity usage."
             );
 
             editUnits.requestFocus();
@@ -215,6 +325,10 @@ public class MainActivity extends AppCompatActivity {
                     "Please enter a valid number"
             );
 
+            showErrorDialog(
+                    "Please enter a valid number."
+            );
+
             editUnits.requestFocus();
             return;
         }
@@ -222,8 +336,8 @@ public class MainActivity extends AppCompatActivity {
         // Validate electricity usage range
         if (units < 1 || units > 1000) {
 
-            editUnits.setError(
-                    "Units must be between 1 and 1000 kWh"
+            showErrorDialog(
+                    "Units must be between 1 and 1000 kWh."
             );
 
             editUnits.requestFocus();
@@ -242,21 +356,29 @@ public class MainActivity extends AppCompatActivity {
         totalCharges =
                 Math.round(totalCharges * 100.0) / 100.0;
 
-        // Calculate rebate amount
+        // Calculate rebate using exact decimal value
+        BigDecimal totalDecimal =
+                BigDecimal.valueOf(totalCharges);
+
+        BigDecimal rebateExact =
+                totalDecimal.multiply(
+                        BigDecimal.valueOf(rebatePercentage)
+                ).divide(BigDecimal.valueOf(100));
+
+        // Round rebate amount for display
         double rebateAmount =
-                totalCharges * rebatePercentage / 100.0;
+                rebateExact.setScale(
+                        2,
+                        RoundingMode.HALF_UP
+                ).doubleValue();
 
-        // Round rebate amount
-        rebateAmount =
-                Math.round(rebateAmount * 100.0) / 100.0;
-
-        // Calculate final cost
+        // Calculate final cost and round only at the end
         double finalCost =
-                totalCharges - rebateAmount;
-
-        // Round final cost
-        finalCost =
-                Math.round(finalCost * 100.0) / 100.0;
+                totalDecimal.subtract(rebateExact)
+                        .setScale(
+                                2,
+                                RoundingMode.HALF_UP
+                        ).doubleValue();
 
         // Display month and usage
         textResultMonthUsage.setText(
@@ -305,28 +427,17 @@ public class MainActivity extends AppCompatActivity {
 
         if (saved) {
 
-            Toast.makeText(
-                    this,
+            showAppMessage(
                     "Bill calculated and saved successfully!",
-                    Toast.LENGTH_SHORT
-            ).show();
-
-            // Play sound after successful save
-            if (toneGenerator != null) {
-                toneGenerator.startTone(
-                        ToneGenerator.TONE_PROP_ACK,
-                        180
-                );
-            }
+                    true
+            );
 
         } else {
 
-            Toast.makeText(
-                    this,
-                    "A bill for this month already exists. "
-                            + "Please use the existing record.",
-                    Toast.LENGTH_LONG
-            ).show();
+            showAppMessage(
+                    "This month already has a saved bill.",
+                    false
+            );
         }
     }
 
@@ -477,11 +588,10 @@ public class MainActivity extends AppCompatActivity {
                 "Block 4: 0 kWh × RM0.546 = RM0.00"
         );
 
-        Toast.makeText(
-                this,
+        showAppMessage(
                 "Calculator has been reset.",
-                Toast.LENGTH_SHORT
-        ).show();
+                true
+        );
     }
 
     @Override
@@ -496,3 +606,4 @@ public class MainActivity extends AppCompatActivity {
         super.onDestroy();
     }
 }
+

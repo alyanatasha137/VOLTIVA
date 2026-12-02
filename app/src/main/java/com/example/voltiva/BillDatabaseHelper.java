@@ -1,3 +1,4 @@
+
 package com.example.voltiva;
 
 import android.content.ContentValues;
@@ -40,20 +41,22 @@ public class BillDatabaseHelper extends SQLiteOpenHelper {
     }
 
     @Override
-    public void onUpgrade(SQLiteDatabase db,
-                          int oldVersion,
-                          int newVersion) {
+    public void onUpgrade(
+            SQLiteDatabase db,
+            int oldVersion,
+            int newVersion) {
 
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_BILLS);
-        onCreate(db);
+        // Keep existing saved bills.
+        // Add database migration code here if the table structure changes.
     }
 
     // Insert a new bill
-    public boolean insertBill(String month,
-                              int units,
-                              double totalCharges,
-                              int rebate,
-                              double finalCost) {
+    public boolean insertBill(
+            String month,
+            int units,
+            double totalCharges,
+            int rebate,
+            double finalCost) {
 
         SQLiteDatabase db = this.getWritableDatabase();
 
@@ -64,23 +67,33 @@ public class BillDatabaseHelper extends SQLiteOpenHelper {
         values.put(COL_REBATE, rebate);
         values.put(COL_FINAL, finalCost);
 
-        long result = db.insert(TABLE_BILLS, null, values);
+        long result = db.insert(
+                TABLE_BILLS,
+                null,
+                values
+        );
 
         return result != -1;
     }
 
     // Get all bills for ListView
-
     public Cursor getAllBills() {
+
         SQLiteDatabase db = this.getReadableDatabase();
 
         return db.rawQuery(
-                "SELECT id AS _id, month, units, total_charges, rebate, final_cost " +
-                        "FROM bills ORDER BY id DESC",
+                "SELECT "
+                        + COL_ID + " AS _id, "
+                        + COL_MONTH + ", "
+                        + COL_UNITS + ", "
+                        + COL_TOTAL + ", "
+                        + COL_REBATE + ", "
+                        + COL_FINAL
+                        + " FROM " + TABLE_BILLS
+                        + " ORDER BY " + COL_ID + " DESC",
                 null
         );
     }
-
 
     // Get one bill by ID
     public Cursor getBillById(int id) {
@@ -99,12 +112,13 @@ public class BillDatabaseHelper extends SQLiteOpenHelper {
     }
 
     // Update an existing bill
-    public boolean updateBill(int id,
-                              String month,
-                              int units,
-                              double totalCharges,
-                              int rebate,
-                              double finalCost) {
+    public boolean updateBill(
+            int id,
+            String month,
+            int units,
+            double totalCharges,
+            int rebate,
+            double finalCost) {
 
         SQLiteDatabase db = this.getWritableDatabase();
 
@@ -139,4 +153,5 @@ public class BillDatabaseHelper extends SQLiteOpenHelper {
         return result > 0;
     }
 }
+
 
